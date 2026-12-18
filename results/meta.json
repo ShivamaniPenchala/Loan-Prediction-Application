@@ -1,0 +1,112 @@
+{
+  "best_model": "Top-3 Soft Voting Ensemble",
+  "threshold": 0.3611841322501059,
+  "selection_rule": "highest ROC-AUC on the 20% validation set (paired bootstrap for ties)",
+  "n_train": 26995,
+  "n_val": 8999,
+  "n_test": 8999,
+  "n_removed": 7,
+  "ensemble_members": [
+    "Logistic Regression",
+    "SVM (poly)",
+    "k-NN",
+    "Neural Network (MLP)",
+    "Gradient Boosting"
+  ],
+  "top3_members": [
+    "Gradient Boosting",
+    "XGBoost",
+    "LightGBM"
+  ],
+  "test_at_tuned_threshold": {
+    "accuracy": 0.9311034559395488,
+    "precision": 0.8310940499040307,
+    "recall": 0.866,
+    "f1": 0.8481880509304603,
+    "roc_auc": 0.9788729818545507,
+    "pr_auc": 0.9417381080209766,
+    "balanced_acc": 0.9078535505072154
+  },
+  "best_params": {
+    "Logistic Regression": {
+      "C": 1,
+      "penalty": "l1"
+    },
+    "Decision Tree": {
+      "max_depth": 8,
+      "min_samples_leaf": 50
+    },
+    "k-NN": {
+      "n_neighbors": 31,
+      "weights": "distance"
+    },
+    "SVM (linear)": {
+      "C": 0.1
+    },
+    "SVM (poly)": {
+      "C": 1,
+      "degree": 2
+    },
+    "SVM (RBF)": {
+      "C": 1,
+      "gamma": 0.03
+    },
+    "Neural Network (MLP)": {
+      "alpha": 0.001,
+      "hidden_layer_sizes": "(32,)",
+      "learning_rate_init": 0.001
+    },
+    "Random Forest": {
+      "max_depth": 20,
+      "max_features": "sqrt",
+      "min_samples_leaf": 1
+    },
+    "Gradient Boosting": {
+      "learning_rate": 0.1,
+      "max_depth": 5,
+      "n_estimators": 400
+    },
+    "XGBoost": {
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "n_estimators": 600
+    },
+    "LightGBM": {
+      "learning_rate": 0.05,
+      "n_estimators": 600,
+      "num_leaves": 15
+    },
+    "Gaussian Naive Bayes": {},
+    "PCA + SVM (RBF)": {
+      "model__C": 1,
+      "pca__n_components": 15
+    },
+    "Soft Voting Ensemble": {
+      "members": [
+        "Logistic Regression",
+        "SVM (poly)",
+        "k-NN",
+        "Neural Network (MLP)",
+        "Gradient Boosting"
+      ]
+    },
+    "Stacking Ensemble": {
+      "members": [
+        "Logistic Regression",
+        "SVM (poly)",
+        "k-NN",
+        "Neural Network (MLP)",
+        "Gradient Boosting"
+      ],
+      "meta": "LogisticRegression"
+    },
+    "Top-3 Soft Voting Ensemble": {
+      "members": [
+        "Gradient Boosting",
+        "XGBoost",
+        "LightGBM"
+      ]
+    }
+  },
+  "k_silhouette": 2
+}
